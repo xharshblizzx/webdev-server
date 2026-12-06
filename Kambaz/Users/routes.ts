@@ -35,7 +35,8 @@ export default function UserRoutes(app, db) {
   };
   const updateUser = (req, res) => {
     const userId = req.params.userId;
-    const userUpdates = req.body;
+    // the role is picked at sign up and can't be changed from the profile
+    const { role, ...userUpdates } = req.body;
     dao.updateUser(userId, userUpdates);
     const updatedUser = dao.findUserById(userId);
     const currentUser = req.session["currentUser"];
